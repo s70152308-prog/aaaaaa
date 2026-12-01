@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="tg">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Green Card Ёрдамчӣ — тайёр кардани ариза</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="hero">
+  <h1>🇺🇸 Green Card Ёрдамчӣ</h1>
+  <p>Маълумоти аризаро пешакӣ тайёр кунед ва ба сайти расмӣ нусха кунед</p>
+</header>
+
+<main class="wrap">
+
+  <div class="warn">
+    ⚠️ Ин сайт ариза <b>намефиристад</b>. Ариза фақат дар
+    <a href="https://dvprogram.state.gov" target="_blank" rel="noopener">dvprogram.state.gov</a>
+    пур карда мешавад. Дар ақида «кафолати ғолиб шудан» ваъда кардаанд — фиреб аст.
+    Ҳеҷ гоҳ ба воситагарон рамз ё маълумоти худро надиҳед.
+  </div>
+
+  <!-- Санҷиши шартҳо -->
+  <section class="box">
+    <h2>1. Санҷиши шартҳо</h2>
+    <label>Кишвари таваллуд
+      <select id="chkCountry">
+        <option value="">— интихоб кунед —</option>
+        <option value="TJ">Тоҷикистон</option>
+        <option value="UZ">Ӯзбекистон</option>
+        <option value="KG">Қирғизистон</option>
+        <option value="KZ">Қазоқистон</option>
+        <option value="TM">Туркманистон</option>
+        <option value="AF">Афғонистон</option>
+        <option value="OTHER">Дигар</option>
+      </select>
+    </label>
+    <label>Таҳсилот
+      <select id="chkEdu">
+        <option value="">— интихоб кунед —</option>
+        <option value="school">Мактаби миёнаи пурра (12 соли таҳсил ё баробар)</option>
+        <option value="work">Мактаби пурра нест, аммо 2 соли таҷрибаи корӣ дорам</option>
+        <option value="none">Ҳеҷ кадом</option>
+      </select>
+    </label>
+    <button class="btn" id="chkBtn">Санҷиш</button>
+    <p id="chkResult" class="result"></p>
+    <p class="hint">Натиҷа танҳо роҳнамост. Рӯйхати кишварҳои мувофиқ ҳар сол дар дастури расмӣ нашр мешавад.</p>
+  </section>
+
+  <!-- Анкета -->
+  <section class="box">
+    <h2>2. Маълумоти шахсӣ (бо ҳарфҳои лотинӣ, мисли паспорт)</h2>
+    <div class="grid">
+      <label>Насаб (Last name)<input id="lastName"></label>
+      <label>Ном (First name)<input id="firstName"></label>
+      <label>Номи падар (Middle name)<input id="middleName"></label>
+      <label>Ҷинс
+        <select id="gender"><option value="">—</option><option>Male</option><option>Female</option></select>
+      </label>
+      <label>Санаи таваллуд<input type="date" id="birthDate"></label>
+      <label>Шаҳри таваллуд<input id="birthCity"></label>
+      <label>Кишвари таваллуд<input id="birthCountry" placeholder="Tajikistan"></label>
+      <label>Кишвари ҳисобшавӣ (eligibility)<input id="eligCountry" placeholder="Tajikistan"></label>
+    </div>
+  </section>
+
+  <section class="box">
+    <h2>3. Суроға ва тамос</h2>
+    <div class="grid">
+      <label>Суроғаи почтавӣ<input id="address" placeholder="Street, house, apt"></label>
+      <label>Шаҳр<input id="city"></label>
+      <label>Вилоят / ноҳия<input id="region"></label>
+      <label>Индекс<input id="zip"></label>
+      <label>Кишвари истиқомат<input id="resCountry" placeholder="Tajikistan"></label>
+      <label>Телефон<input id="phone" placeholder="+992..."></label>
+      <label>Email<input type="email" id="email"></label>
+    </div>
+  </section>
+
+  <section class="box">
+    <h2>4. Таҳсилот ва оила</h2>
+    <div class="grid">
+      <label>Сатҳи таҳсилот
+        <select id="education">
+          <option value="">—</option>
+          <option>Primary school only</option>
+          <option>High school, no degree</option>
+          <option>High school degree</option>
+          <option>Vocational school</option>
+          <option>Some university courses</option>
+          <option>University degree</option>
+          <option>Some graduate-level courses</option>
+          <option>Master's degree</option>
+          <option>Some doctoral-level courses</option>
+          <option>Doctorate</option>
+        </select>
+      </label>
+      <label>Ҳолати оилавӣ
+        <select id="marital">
+          <option value="">—</option>
+          <option>Unmarried</option>
+          <option>Married and my spouse is NOT a U.S. citizen/LPR</option>
+          <option>Married and my spouse IS a U.S. citizen/LPR</option>
+          <option>Divorced</option>
+          <option>Widowed</option>
+          <option>Legally separated</option>
+        </select>
+      </label>
+    </div>
+
+    <div id="spouseBox" class="sub hidden">
+      <h3>Ҳамсар</h3>
+      <div class="grid">
+        <label>Насаб<input id="spLast"></label>
+        <label>Ном<input id="spFirst"></label>
+        <label>Санаи таваллуд<input type="date" id="spBirth"></label>
+        <label>Шаҳри таваллуд<input id="spCity"></label>
+        <label>Кишвари таваллуд<input id="spCountry"></label>
+        <label>Ҷинс
+          <select id="spGender"><option value="">—</option><option>Male</option><option>Female</option></select>
+        </label>
+      </div>
+    </div>
+
+    <div class="sub">
+      <h3>Фарзандон (то 21 сола, ғайримуттасил)</h3>
+      <div id="kids"></div>
+      <button class="btn ghost" id="addKid">+ Фарзанд илова кун</button>
+    </div>
+  </section>
+
+  <!-- Сурат -->
+  <section class="box">
+    <h2>5. Санҷиши сурат</h2>
+    <p class="hint">Талаботи асосӣ (дар сайти расмӣ санҷед): сурати рангӣ, аз се ним ё рӯ ба рӯ, пасзамина сафед, бе айнак, бе сарпӯш (ба истиснои сабабҳои динӣ), аз 6 моҳ кӯҳна нест, андоза квадрат 600×600 то 1200×1200 пиксел, JPEG то 240 КБ.</p>
+    <input type="file" id="photoFile" accept="image/*">
+    <p id="photoInfo" class="result"></p>
+    <img id="photoPreview" class="preview hidden" alt="">
+  </section>
+
+  <!-- Натиҷа -->
+  <section class="box">
+    <h2>6. Натиҷа ва нусха</h2>
+    <div class="actions">
+      <button class="btn" id="saveBtn">💾 Нигоҳ дор</button>
+      <button class="btn" id="summaryBtn">📋 Хулоса созед</button>
+      <button class="btn ghost" id="copyBtn">Нусха кун</button>
+      <button class="btn ghost" id="printBtn">🖨 Чоп</button>
+      <button class="btn danger" id="clearBtn">🗑 Ҳамаро пок кун</button>
+    </div>
+    <p id="missing" class="result"></p>
+    <pre id="summary" class="summary"></pre>
+  </section>
+
+  <section class="box">
+    <h2>✅ Рӯйхати санҷиш</h2>
+    <ul class="check">
+      <li><label><input type="checkbox"> Ҳамаи номҳо айнан мисли паспорт навишта шудаанд</label></li>
+      <li><label><input type="checkbox"> Суроғаи email ман кор мекунад ва танҳо ба худам дастрас аст</label></li>
+      <li><label><input type="checkbox"> Сурати худ, ҳамсар ва ҳамаи фарзандонро тайёр кардам</label></li>
+      <li><label><input type="checkbox"> Ариза танҳо дар сайти расмӣ (.gov) пур карда мешавад</label></li>
+      <li><label><input type="checkbox"> Рамзи тасдиқро (Confirmation Number) нигоҳ медорам</label></li>
+      <li><label><input type="checkbox"> Натиҷаро танҳо дар сайти расмӣ месанҷам, на аз паёмҳои ношинос</label></li>
+    </ul>
+  </section>
+
+</main>
+
+<footer>Ин лоиҳаи ёрирасон аст ва бо ҳукумати ИМА алоқаманд нест.</footer>
+<script src="script.js"></script>
+</body>
+</html>
